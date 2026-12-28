@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <title>Вылазка · Сетевая площадь</title>
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="play.css?v=c4f8f044b311">
+  <link rel="stylesheet" href="play.css?v=ac3e878b6483">
 </head>
 <body>
   <canvas id="canvas" tabindex="0" aria-label="Площадь от первого лица"></canvas>
@@ -83,6 +83,21 @@
           <div id="clock"><span id="operator"></span><span id="remain"></span></div>
           <div id="rail"><i id="fill"></i></div>
         </div>
+        <section id="probe" hidden aria-label="Диагностика лебёдки">
+          <div id="probeTitle">Диагностика E <span>F3 · скрыть</span></div>
+          <div id="probeKeys">
+            <div>Браузер<b id="probeBrowser"></b></div>
+            <div>Игра<b id="probeGame"></b></div>
+            <div>Комната<b id="probeRoom"></b></div>
+          </div>
+          <div id="probeStatus"></div>
+          <div id="probePose"></div>
+          <div id="probeCounts"></div>
+          <div id="probeTiming"></div>
+          <div id="probeStop" hidden><span id="probeWhen"></span><b id="probeReason"></b></div>
+          <div id="probeEvents"></div>
+          <div id="probeFooter">Esc · Скопировать отчёт</div>
+        </section>
       </section>
       <div id="prompt"></div>
       <div id="energy"><span>ВЫНОСЛИВОСТЬ</span><div><i id="bar"></i></div></div>
@@ -100,13 +115,18 @@
           <div><kbd>M</kbd> Карта</div><div><kbd>Esc</kbd> Меню</div>
         </div>
         <button class="gold" id="resume">Войти на площадь</button>
+        <div id="pauseProbe" hidden>
+          <div id="pauseCause"></div>
+          <button class="outline" id="copyProbe">Скопировать отчёт лебёдки</button>
+          <textarea id="probeText" readonly hidden aria-label="Отчёт лебёдки"></textarea>
+        </div>
         <button class="outline" id="return">Вернуть отряд в лагерь</button>
         <button class="plain" id="leave">Выйти</button>
       </section>
     </div>
   </div>
   <div id="notice" role="status"></div>
-  <script src="play.js?v=487bff3da670"></script>
+  <script src="play.js?v=9011b9184b4e"></script>
   <script src="index.js"></script>
   <script>
     window.Yard.start(new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":27232,"index.wasm":32012415,"index.pck?v=2307ffdd1bce":27232},"focusCanvas":false,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index.pck?v=2307ffdd1bce"}));
