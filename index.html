@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <title>Вылазка · Сетевая площадь</title>
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="play.css?v=ac3e878b6483">
+  <link rel="stylesheet" href="play.css?v=92a38575a400">
 </head>
 <body>
   <canvas id="canvas" tabindex="0" aria-label="Площадь от первого лица"></canvas>
@@ -72,7 +72,10 @@
   <div id="play" hidden>
     <div id="hud">
       <div id="compass"></div>
-      <div id="squad"></div>
+      <div id="partyHud">
+        <div id="fps" hidden><span>FPS</span><strong id="fpsValue">—</strong></div>
+        <div id="squad"></div>
+      </div>
       <div id="target"></div>
       <div id="guidePin" aria-hidden="true" hidden></div>
       <section id="quest" aria-label="Задание">
@@ -126,7 +129,7 @@
     </div>
   </div>
   <div id="notice" role="status"></div>
-  <script src="play.js?v=69034cec0dbb"></script>
+  <script src="play.js?v=584700d627cd"></script>
   <script src="index.js"></script>
   <script>
     window.Yard.start(new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":27232,"index.wasm":32012415,"index.pck?v=2307ffdd1bce":27232},"focusCanvas":false,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index.pck?v=2307ffdd1bce"}));
