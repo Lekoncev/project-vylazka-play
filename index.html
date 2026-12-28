@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <title>Вылазка · Учебный двор</title>
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="play.css?v=ba81f2d9571d">
+  <link rel="stylesheet" href="play.css?v=f1ae7e4e539c">
 </head>
 <body>
   <canvas id="canvas" tabindex="0" aria-label="Площадь от первого лица"></canvas>
@@ -17,7 +17,7 @@
       <section id="home">
         <div class="over"><i></i> Сетевая площадь</div>
         <h1>Вылазка</h1>
-        <p id="sub">Оружейная, мишени и шесть тренировочных комнат. Играйте в одиночку или с отрядом до восьми человек.</p>
+        <p id="sub">Оружейная, мишени и семь тренировочных комнат. Играйте в одиночку или с отрядом до восьми человек.</p>
         <form id="form">
           <label for="nick">Имя в отряде</label>
           <input id="nick" autocomplete="nickname" maxlength="18" required placeholder="Введите ник" spellcheck="false">
@@ -62,7 +62,7 @@
   </main>
   <main id="victory" hidden>
     <section>
-      <div class="over"><i></i> Старая площадь</div>
+      <div class="over" id="resultArea">Арена</div>
       <h1 id="outcome">Победа</h1>
       <p id="outcomeText">Все три волны отбиты. Площадь свободна.</p>
       <div class="summary">
@@ -98,6 +98,7 @@
         </div>
         <div id="guardCount">Противники <b id="remaining"></b></div>
         <div id="task" hidden><strong id="taskName"></strong><p id="taskDetail"></p></div>
+        <div id="awareness" hidden><span id="awarenessText"></span><span id="alertCount"></span></div>
       </section>
       <div id="lessons" hidden></div>
       <div id="break" role="status" hidden><strong id="cleared"></strong><span id="countdown"></span></div>
@@ -156,10 +157,10 @@
     </div>
   </div>
   <div id="notice" role="status"></div>
-  <script src="play.js?v=72400438d725"></script>
+  <script src="play.js?v=e44c7603e488"></script>
   <script src="index.js"></script>
   <script>
-    window.Yard.start(new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3941064,"index.wasm":32012415,"index.pck?v=c6da705464cd":3941064},"focusCanvas":false,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index.pck?v=c6da705464cd"}));
+    window.Yard.start(new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":4187716,"index.wasm":32012415,"index.pck?v=a27030f41b1e":4187716},"focusCanvas":false,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index.pck?v=a27030f41b1e"}));
   </script>
 </body>
 </html>
