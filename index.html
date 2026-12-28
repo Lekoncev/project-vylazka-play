@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <title>Вылазка · Учебный двор</title>
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="play.css?v=ba1f48759c2b">
+  <link rel="stylesheet" href="play.css?v=93f5ac142ce4">
 </head>
 <body>
   <canvas id="canvas" tabindex="0" aria-label="Площадь от первого лица"></canvas>
@@ -33,7 +33,7 @@
       <section id="waiting" hidden>
         <div class="over"><i></i> Сетевая площадь</div>
         <h2>Сбор отряда</h2>
-        <p>Устанавливаем соединение с комнатой…</p>
+        <p role="status">Устанавливаем соединение с комнатой…</p>
         <button id="cancel" class="outline">Отменить</button>
       </section>
       <section id="room" hidden>
@@ -44,11 +44,18 @@
         <input id="manual" hidden readonly aria-label="Ссылка на комнату">
         <div class="row"><label id="count"></label><label id="online"></label></div>
         <div id="list"></div>
+        <p id="incoming" role="status"></p>
         <p id="guide"></p>
         <div class="row"><button id="ready">Я готов</button><button class="gold" id="start" disabled>Начать</button></div>
         <button class="plain" id="exit">Выйти из комнаты</button>
       </section>
-      <p id="error" role="alert"></p>
+      <div id="issue">
+        <p id="error" role="alert"></p>
+        <div id="netReport" hidden>
+          <pre id="netInfo"></pre>
+          <button type="button" class="outline" id="copyNet">Скопировать диагностику</button>
+        </div>
+      </div>
     </div>
     <aside><span class="dot"></span> <span id="load">Загружаем площадь…</span></aside>
     <footer>УЧЕБНЫЙ ДВОР <b>✧</b> 1–8 ИГРОКОВ</footer>
@@ -129,7 +136,7 @@
     </div>
   </div>
   <div id="notice" role="status"></div>
-  <script src="play.js?v=d15114e56ae3"></script>
+  <script src="play.js?v=c7c1988698d0"></script>
   <script src="index.js"></script>
   <script>
     window.Yard.start(new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1969360,"index.wasm":32012415,"index.pck?v=1a76e3407601":1969360},"focusCanvas":false,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index.pck?v=1a76e3407601"}));
