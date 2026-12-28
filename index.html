@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <title>Вылазка · Три волны</title>
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="play.css?v=e33a79437854">
+  <link rel="stylesheet" href="play.css?v=a5dbd5cf302d">
 </head>
 <body>
   <canvas id="canvas" tabindex="0" aria-label="Площадь от первого лица"></canvas>
@@ -80,6 +80,7 @@
       <div id="partyHud">
         <div id="fps" hidden><span>FPS</span><strong id="fpsValue">—</strong></div>
         <div id="squad"></div>
+        <div id="talisman" hidden><i aria-hidden="true"></i><span id="charmState"></span></div>
       </div>
       <div id="target"></div>
       <section id="quest" aria-label="Волны стражников">
@@ -90,12 +91,18 @@
         <div id="guardCount">Стражники <b id="remaining"></b></div>
       </section>
       <div id="break" role="status" hidden><strong id="cleared"></strong><span id="countdown"></span></div>
+      <div id="aidAlert" role="alert" hidden></div>
+      <section id="aidPanel" hidden aria-label="Помощь товарищу">
+        <strong id="aidTitle"></strong>
+        <div id="aidDetail"></div>
+        <div id="aidTrack" hidden><i id="aidFill"></i></div>
+      </section>
       <div id="feedback"></div>
       <div id="energy">
         <span>Здоровье <b id="life"></b></span><div class="track"><i id="health"></i></div>
         <span>Выносливость <b id="stamina"></b></span><div class="track"><i id="bar"></i></div>
       </div>
-      <div id="tips"><b>ЛКМ</b> Удар　 <b>ПКМ</b> Щит　 <b>Shift + A / D / S</b> Шаг　 <b>Esc</b> Меню</div>
+      <div id="tips"><b>ЛКМ</b> Удар　 <b>ПКМ</b> Щит　 <b>E</b> Помощь　 <b>Shift + A / D / S</b> Шаг　 <b>Esc</b> Меню</div>
       <canvas id="map" width="620" height="566" aria-label="Карта площади" hidden></canvas>
     </div>
     <div id="pause">
@@ -107,6 +114,7 @@
           <div><kbd>ЛКМ</kbd> Удар мечом</div><div><kbd>ПКМ</kbd> Держать щит</div>
           <div><kbd>WASD</kbd> Движение</div><div><kbd>Shift + W</kbd> Бег</div>
           <div><kbd>С</kbd> Присесть</div><div><kbd>Shift + A / D / S</kbd> Уклонение</div>
+          <div><kbd>E</kbd> Помощь</div><div><kbd>← / →</kbd> Смена бойца после гибели</div>
           <div><kbd>M</kbd> Карта</div><div><kbd>Esc</kbd> Меню</div>
         </div>
         <button class="gold" id="resume">Войти на площадь</button>
@@ -116,10 +124,10 @@
     </div>
   </div>
   <div id="notice" role="status"></div>
-  <script src="play.js?v=9c06079f296a"></script>
+  <script src="play.js?v=ce9601c18dc1"></script>
   <script src="index.js"></script>
   <script>
-    window.Yard.start(new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1669956,"index.wasm":32012415,"index.pck?v=a2d22ff5158d":1669956},"focusCanvas":false,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index.pck?v=a2d22ff5158d"}));
+    window.Yard.start(new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1952580,"index.wasm":32012415,"index.pck?v=9a8af6e6f16b":1952580},"focusCanvas":false,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index.pck?v=9a8af6e6f16b"}));
   </script>
 </body>
 </html>
