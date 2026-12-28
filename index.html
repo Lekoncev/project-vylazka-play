@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101718">
   <meta name="referrer" content="no-referrer">
-  <title>Вылазка · Три волны</title>
+  <title>Вылазка · Учебный двор</title>
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="play.css?v=a5dbd5cf302d">
+  <link rel="stylesheet" href="play.css?v=ba1f48759c2b">
 </head>
 <body>
   <canvas id="canvas" tabindex="0" aria-label="Площадь от первого лица"></canvas>
@@ -17,7 +17,7 @@
       <section id="home">
         <div class="over"><i></i> Сетевая площадь</div>
         <h1>Вылазка</h1>
-        <p id="sub">Выдержите три волны стражников в одиночку или с отрядом до восьми человек.</p>
+        <p id="sub">Пять тренировочных комнат. Испытайте силы в одиночку или с отрядом до восьми человек.</p>
         <form id="form">
           <label for="nick">Имя в отряде</label>
           <input id="nick" autocomplete="nickname" maxlength="18" required placeholder="Введите ник" spellcheck="false">
@@ -51,7 +51,7 @@
       <p id="error" role="alert"></p>
     </div>
     <aside><span class="dot"></span> <span id="load">Загружаем площадь…</span></aside>
-    <footer>ТРИ ВОЛНЫ <b>✧</b> 1–8 ИГРОКОВ</footer>
+    <footer>УЧЕБНЫЙ ДВОР <b>✧</b> 1–8 ИГРОКОВ</footer>
   </main>
   <main id="victory" hidden>
     <section>
@@ -63,8 +63,9 @@
         <div><span>Стражников повержено</span><strong id="score"></strong></div>
       </div>
       <button id="again" class="gold">Пройти ещё раз</button>
-      <button id="backCamp" class="gold">Вернуться в лагерь</button>
-      <p id="returnInfo">Организатор может вернуть отряд в лагерь.</p>
+      <button id="toYard" class="outline">Выйти во двор</button>
+      <button id="backCamp" class="plain">Вернуть отряд в лагерь</button>
+      <p id="returnInfo">Старший на арене может повторить бой.</p>
       <button id="quitWin" class="plain">Выйти в меню</button>
     </section>
   </main>
@@ -83,13 +84,15 @@
         <div id="talisman" hidden><i aria-hidden="true"></i><span id="charmState"></span></div>
       </div>
       <div id="target"></div>
-      <section id="quest" aria-label="Волны стражников">
+      <section id="quest" aria-label="Текущее испытание">
         <div id="questHeader">
           <span id="stage">Волна 1 / 3</span>
           <div id="progress" aria-hidden="true"><i id="wave1"></i><i id="wave2"></i><i id="wave3"></i></div>
         </div>
         <div id="guardCount">Стражники <b id="remaining"></b></div>
+        <div id="task" hidden><strong id="taskName"></strong><p id="taskDetail"></p></div>
       </section>
+      <div id="lessons" hidden></div>
       <div id="break" role="status" hidden><strong id="cleared"></strong><span id="countdown"></span></div>
       <div id="aidAlert" role="alert" hidden></div>
       <section id="aidPanel" hidden aria-label="Помощь товарищу">
@@ -102,7 +105,7 @@
         <span>Здоровье <b id="life"></b></span><div class="track"><i id="health"></i></div>
         <span>Выносливость <b id="stamina"></b></span><div class="track"><i id="bar"></i></div>
       </div>
-      <div id="tips"><b>ЛКМ</b> Удар　 <b>ПКМ</b> Щит　 <b>E</b> Помощь　 <b>Shift + A / D / S</b> Шаг　 <b>Esc</b> Меню</div>
+      <div id="tips"></div>
       <canvas id="map" width="620" height="566" aria-label="Карта площади" hidden></canvas>
     </div>
     <div id="pause">
@@ -114,20 +117,22 @@
           <div><kbd>ЛКМ</kbd> Удар мечом</div><div><kbd>ПКМ</kbd> Держать щит</div>
           <div><kbd>WASD</kbd> Движение</div><div><kbd>Shift + W</kbd> Бег</div>
           <div><kbd>С</kbd> Присесть</div><div><kbd>Shift + A / D / S</kbd> Уклонение</div>
-          <div><kbd>E</kbd> Помощь</div><div><kbd>← / →</kbd> Смена бойца после гибели</div>
+          <div><kbd>E</kbd> Действие</div><div><kbd>← / →</kbd> Смена бойца после гибели</div>
           <div><kbd>M</kbd> Карта</div><div><kbd>Esc</kbd> Меню</div>
         </div>
         <button class="gold" id="resume">Войти на площадь</button>
+        <button class="outline" id="yard" hidden>Выйти во двор</button>
+        <button class="outline" id="retry" hidden>Повторить испытание</button>
         <button class="outline" id="return">Вернуть отряд в лагерь</button>
         <button class="plain" id="leave">Выйти</button>
       </section>
     </div>
   </div>
   <div id="notice" role="status"></div>
-  <script src="play.js?v=ce9601c18dc1"></script>
+  <script src="play.js?v=d15114e56ae3"></script>
   <script src="index.js"></script>
   <script>
-    window.Yard.start(new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1952580,"index.wasm":32012415,"index.pck?v=9a8af6e6f16b":1952580},"focusCanvas":false,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index.pck?v=9a8af6e6f16b"}));
+    window.Yard.start(new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1969360,"index.wasm":32012415,"index.pck?v=1a76e3407601":1969360},"focusCanvas":false,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index.pck?v=1a76e3407601"}));
   </script>
 </body>
 </html>
