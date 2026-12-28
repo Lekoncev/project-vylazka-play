@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101718">
   <meta name="referrer" content="no-referrer">
-  <title>Вылазка · Сетевая площадь</title>
+  <title>Вылазка · Три волны</title>
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="play.css?v=82929ca8ac66">
+  <link rel="stylesheet" href="play.css?v=e33a79437854">
 </head>
 <body>
   <canvas id="canvas" tabindex="0" aria-label="Площадь от первого лица"></canvas>
@@ -17,7 +17,7 @@
       <section id="home">
         <div class="over"><i></i> Сетевая площадь</div>
         <h1>Вылазка</h1>
-        <p id="sub">Выйдите на деревенскую площадь в одиночку или соберите отряд до восьми человек.</p>
+        <p id="sub">Выдержите три волны стражников в одиночку или с отрядом до восьми человек.</p>
         <form id="form">
           <label for="nick">Имя в отряде</label>
           <input id="nick" autocomplete="nickname" maxlength="18" required placeholder="Введите ник" spellcheck="false">
@@ -51,18 +51,17 @@
       <p id="error" role="alert"></p>
     </div>
     <aside><span class="dot"></span> <span id="load">Загружаем площадь…</span></aside>
-    <footer>ПЕРВЫЙ БОЙ <b>✧</b> 1–8 ИГРОКОВ</footer>
+    <footer>ТРИ ВОЛНЫ <b>✧</b> 1–8 ИГРОКОВ</footer>
   </main>
   <main id="victory" hidden>
     <section>
       <div class="over"><i></i> Старая площадь</div>
       <h1 id="outcome">Победа</h1>
-      <p id="outcomeText">Путь открыт. Отряд прошёл испытание.</p>
+      <p id="outcomeText">Все три волны отбиты. Площадь свободна.</p>
       <div class="summary">
         <div><span>Время вылазки</span><strong id="elapsed"></strong></div>
-        <div><span id="resultLabel">Первым за воротами</span><strong id="firstOut"></strong></div>
+        <div><span>Стражников повержено</span><strong id="score"></strong></div>
       </div>
-      <div id="done"><span>✓</span> Рычаг установлен <span>✓</span> Ворота открыты</div>
       <button id="again" class="gold">Пройти ещё раз</button>
       <button id="backCamp" class="gold">Вернуться в лагерь</button>
       <p id="returnInfo">Организатор может вернуть отряд в лагерь.</p>
@@ -74,7 +73,7 @@
       <div id="wound"></div>
       <div id="compass"></div>
       <div id="opponent" hidden>
-        <div id="foeName">Стражник <b id="foeHp"></b></div>
+        <div id="foeName"><span id="foeLabel">Стражник</span> <b id="foeHp"></b></div>
         <div class="track"><i id="foeBar"></i></div>
         <div id="telegraph" hidden><span id="telegraphText"></span><i id="windup"></i></div>
       </div>
@@ -83,33 +82,15 @@
         <div id="squad"></div>
       </div>
       <div id="target"></div>
-      <div id="guidePin" aria-hidden="true" hidden></div>
-      <section id="quest" aria-label="Задание">
-        <div id="questHeader"><span>Северные ворота</span><span id="stage"></span></div>
-        <div id="goal" aria-live="polite"></div>
-        <div id="detail"></div>
-        <div id="meter" hidden>
-          <div id="clock"><span id="operator"></span><span id="remain"></span></div>
-          <div id="rail"><i id="fill"></i></div>
+      <section id="quest" aria-label="Волны стражников">
+        <div id="questHeader">
+          <span id="stage">Волна 1 / 3</span>
+          <div id="progress" aria-hidden="true"><i id="wave1"></i><i id="wave2"></i><i id="wave3"></i></div>
         </div>
-        <section id="probe" hidden aria-label="Диагностика лебёдки">
-          <div id="probeTitle">Диагностика E · D2 <span>F3 · скрыть</span></div>
-          <div id="probeKeys">
-            <div>Браузер<b id="probeBrowser"></b></div>
-            <div>Игра<b id="probeGame"></b></div>
-            <div>Комната<b id="probeRoom"></b></div>
-          </div>
-          <div id="probeStatus"></div>
-          <div id="probePose"></div>
-          <div id="probeCounts"></div>
-          <div id="probeTiming"></div>
-          <div id="probeStop" hidden><span id="probeWhen"></span><b id="probeReason"></b></div>
-          <div id="probeEvents"></div>
-          <div id="probeFooter">Esc · Скопировать отчёт</div>
-        </section>
+        <div id="guardCount">Стражники <b id="remaining"></b></div>
       </section>
+      <div id="break" role="status" hidden><strong id="cleared"></strong><span id="countdown"></span></div>
       <div id="feedback"></div>
-      <div id="prompt"></div>
       <div id="energy">
         <span>Здоровье <b id="life"></b></span><div class="track"><i id="health"></i></div>
         <span>Выносливость <b id="stamina"></b></span><div class="track"><i id="bar"></i></div>
@@ -126,25 +107,19 @@
           <div><kbd>ЛКМ</kbd> Удар мечом</div><div><kbd>ПКМ</kbd> Держать щит</div>
           <div><kbd>WASD</kbd> Движение</div><div><kbd>Shift + W</kbd> Бег</div>
           <div><kbd>С</kbd> Присесть</div><div><kbd>Shift + A / D / S</kbd> Уклонение</div>
-          <div><kbd>E</kbd> Действие</div><div><kbd>Q</kbd> Положить</div>
           <div><kbd>M</kbd> Карта</div><div><kbd>Esc</kbd> Меню</div>
         </div>
         <button class="gold" id="resume">Войти на площадь</button>
-        <div id="pauseProbe" hidden>
-          <div id="pauseCause"></div>
-          <button class="outline" id="copyProbe">Скопировать отчёт лебёдки</button>
-          <textarea id="probeText" readonly hidden aria-label="Отчёт лебёдки"></textarea>
-        </div>
         <button class="outline" id="return">Вернуть отряд в лагерь</button>
         <button class="plain" id="leave">Выйти</button>
       </section>
     </div>
   </div>
   <div id="notice" role="status"></div>
-  <script src="play.js?v=038a773758d3"></script>
+  <script src="play.js?v=9c06079f296a"></script>
   <script src="index.js"></script>
   <script>
-    window.Yard.start(new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1675348,"index.wasm":32012415,"index.pck?v=9058373661c0":1675348},"focusCanvas":false,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index.pck?v=9058373661c0"}));
+    window.Yard.start(new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1669956,"index.wasm":32012415,"index.pck?v=a2d22ff5158d":1669956},"focusCanvas":false,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index.pck?v=a2d22ff5158d"}));
   </script>
 </body>
 </html>
