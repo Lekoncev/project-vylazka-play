@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <title>Вылазка · Учебный двор</title>
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="play.css?v=93f5ac142ce4">
+  <link rel="stylesheet" href="play.css?v=ba81f2d9571d">
 </head>
 <body>
   <canvas id="canvas" tabindex="0" aria-label="Площадь от первого лица"></canvas>
@@ -17,7 +17,7 @@
       <section id="home">
         <div class="over"><i></i> Сетевая площадь</div>
         <h1>Вылазка</h1>
-        <p id="sub">Пять тренировочных комнат. Испытайте силы в одиночку или с отрядом до восьми человек.</p>
+        <p id="sub">Оружейная, мишени и шесть тренировочных комнат. Играйте в одиночку или с отрядом до восьми человек.</p>
         <form id="form">
           <label for="nick">Имя в отряде</label>
           <input id="nick" autocomplete="nickname" maxlength="18" required placeholder="Введите ник" spellcheck="false">
@@ -67,7 +67,7 @@
       <p id="outcomeText">Все три волны отбиты. Площадь свободна.</p>
       <div class="summary">
         <div><span>Время вылазки</span><strong id="elapsed"></strong></div>
-        <div><span>Стражников повержено</span><strong id="score"></strong></div>
+        <div><span>Врагов повержено</span><strong id="score"></strong></div>
       </div>
       <button id="again" class="gold">Пройти ещё раз</button>
       <button id="toYard" class="outline">Выйти во двор</button>
@@ -96,7 +96,7 @@
           <span id="stage">Волна 1 / 3</span>
           <div id="progress" aria-hidden="true"><i id="wave1"></i><i id="wave2"></i><i id="wave3"></i></div>
         </div>
-        <div id="guardCount">Стражники <b id="remaining"></b></div>
+        <div id="guardCount">Противники <b id="remaining"></b></div>
         <div id="task" hidden><strong id="taskName"></strong><p id="taskDetail"></p></div>
       </section>
       <div id="lessons" hidden></div>
@@ -109,11 +109,31 @@
       </section>
       <div id="feedback"></div>
       <div id="energy">
+        <strong id="weapon"></strong>
         <span>Здоровье <b id="life"></b></span><div class="track"><i id="health"></i></div>
         <span>Выносливость <b id="stamina"></b></span><div class="track"><i id="bar"></i></div>
       </div>
       <div id="tips"></div>
       <canvas id="map" width="620" height="566" aria-label="Карта площади" hidden></canvas>
+    </div>
+    <div id="bench" hidden>
+      <section role="dialog" aria-modal="true" aria-labelledby="benchTitle">
+        <div class="over"><i></i><span id="benchPlace"></span></div>
+        <h2 id="benchTitle"></h2>
+        <p id="benchInfo"></p>
+        <div id="equipment" hidden></div>
+        <div id="builder" hidden>
+          <div class="presets">
+            <button type="button" id="classic">Стражники 1 → 2 → 3</button>
+            <button type="button" id="mixed">Смешанная группа</button>
+            <button type="button" id="single">Один противник</button>
+          </div>
+          <div id="slots"></div>
+          <p id="composition"></p>
+          <button type="button" class="gold" id="applyPlan">Сохранить волны</button>
+        </div>
+        <button type="button" class="plain" id="closeBench">Вернуться во двор</button>
+      </section>
     </div>
     <div id="pause">
       <section>
@@ -121,7 +141,7 @@
         <h2 id="pauseTitle">На площади</h2>
         <p id="hint"></p>
         <div class="controls">
-          <div><kbd>ЛКМ</kbd> Удар мечом</div><div><kbd>ПКМ</kbd> Держать щит</div>
+          <div><kbd>ЛКМ</kbd> Атака</div><div><kbd>ПКМ</kbd> Щит, толчок или прицел</div>
           <div><kbd>WASD</kbd> Движение</div><div><kbd>Shift + W</kbd> Бег</div>
           <div><kbd>С</kbd> Присесть</div><div><kbd>Shift + A / D / S</kbd> Уклонение</div>
           <div><kbd>E</kbd> Действие</div><div><kbd>← / →</kbd> Смена бойца после гибели</div>
@@ -136,10 +156,10 @@
     </div>
   </div>
   <div id="notice" role="status"></div>
-  <script src="play.js?v=c7c1988698d0"></script>
+  <script src="play.js?v=862a47298197"></script>
   <script src="index.js"></script>
   <script>
-    window.Yard.start(new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1969360,"index.wasm":32012415,"index.pck?v=1a76e3407601":1969360},"focusCanvas":false,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index.pck?v=1a76e3407601"}));
+    window.Yard.start(new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3935948,"index.wasm":32012415,"index.pck?v=7bab0c966db1":3935948},"focusCanvas":false,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index.pck?v=7bab0c966db1"}));
   </script>
 </body>
 </html>
